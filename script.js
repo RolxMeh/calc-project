@@ -36,6 +36,12 @@ buttons.forEach(button => {
         }
 
         if (value === "=") {
+            if (expression.trim() === "") {
+                expression = "0";
+                display.value = "0";
+                return;
+            }
+
             try {
                 const sanitized = expression
                   .replace(/×/g, "*")
@@ -47,7 +53,6 @@ buttons.forEach(button => {
 
                 history.unshift(record);
                 history = history.slice(0, 10);
-
                 updateHistory();
 
                 expression = result.toString();
